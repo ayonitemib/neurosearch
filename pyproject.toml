@@ -1,0 +1,38 @@
+[project]
+name = "neurosearch"
+version = "0.1.0"
+description = "Ask questions about PDF documents with answers grounded in the text, plus a hallucination eval."
+readme = "README.md"
+authors = [
+    { name = "Ayonitemi Bajimilehin", email = "240822723+ayonitemib@users.noreply.github.com" }
+]
+requires-python = ">=3.13"
+dependencies = [
+    "fastapi>=0.165.0",
+    "langchain-core>=1.8.4",
+    "langchain-ollama>=1.2.0",
+    "langchain-openai>=1.8.5",
+    "langchain-pinecone>=0.2.13",
+    "langchain-text-splitters>=1.2.0",
+    "pydantic-settings>=2.16.3",
+    "pypdf>=7.1.1",
+    "python-multipart>=0.0.34",
+    "uvicorn>=0.54.0",
+]
+
+[project.scripts]
+neurosearch-eval = "neurosearch.evaluation:main"
+
+[build-system]
+requires = ["uv_build>=0.13.7,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "fpdf2>=2.9.0",
+    "httpx>=0.28.1",
+    "pytest>=9.2.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
