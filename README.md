@@ -1,5 +1,7 @@
 # NeuroSearch
 
+[![CI](https://github.com/ayonitemib/neurosearch/actions/workflows/ci.yml/badge.svg)](https://github.com/ayonitemib/neurosearch/actions/workflows/ci.yml)
+
 Upload a PDF, ask questions about it, and get answers grounded in the document's text with page
 citations. Includes an evaluation that measures how often answers contain claims the document
 doesn't support, with and without retrieval.
@@ -118,7 +120,9 @@ Every answer, label and the final rates are saved in `eval/results/<run>.json`.
 
 Run of 2026-12-03 (`eval/results/20261203T205930Z.json`): `llama3.1:8b` with `nomic-embed-text`
 through Ollama, top 5 chunks, on 51 questions over 9 public-domain GovInfo PDFs. 41 of the
-questions are answerable and 10 are not; every reference answer was checked against its PDF page.
+questions are answerable and 10 are not. `eval/build_questions.py` writes the question file only after
+checking each reference's quotes against its PDF page, and each unanswerable question's patterns
+against the whole document; CI reruns it on every push.
 
 | mode | answers | supported | hallucinated | abstained | hallucination rate | correct (answerable) | correct (unanswerable) |
 |---|---|---|---|---|---|---|---|
