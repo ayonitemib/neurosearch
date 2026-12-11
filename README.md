@@ -1,3 +1,5 @@
+<img src="docs/logo.svg" alt="NeuroSearch logo" width="96" align="right">
+
 # NeuroSearch
 
 [![CI](https://github.com/ayonitemib/neurosearch/actions/workflows/ci.yml/badge.svg)](https://github.com/ayonitemib/neurosearch/actions/workflows/ci.yml)
